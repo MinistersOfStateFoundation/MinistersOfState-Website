@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  --bg-canvas: #0b0f0e;
+  --bg-surface: #131a18;
+  --bg-surface-glass: rgba(19, 26, 24, 0.88);
+  --bg-elevated: #1a2421;
+  --border-hairline: rgba(224, 164, 88, 0.24);
+  --border-strong: #2e3d38;
+  --text-primary: #f2efe6;
+  --text-secondary: #b4b0a4;
+  --accent-emerald: #2ecc8f;
+  --text-on-accent: #071610;
+  --accent-bronze: #e0a458;
+  --accent-crimson: #f06a78;
+  --accent-slate: #7aa6e8;
+  --accent-ring-a: #c78bf0;
+}
+
+[data-theme="light"] {
+  --bg-canvas: #f6f2e8;
+  --bg-surface: #fcf9f2;
+  --bg-surface-glass: rgba(252, 249, 242, 0.92);
+  --bg-elevated: #efe9dc;
+  --border-hairline: rgba(124, 70, 15, 0.24);
+  --border-strong: #c9bea8;
+  --text-primary: #171b19;
+  --text-secondary: #4a4f4b;
+  --accent-emerald: #0e6244;
+  --text-on-accent: #faf7f0;
+  --accent-bronze: #7c460f;
+  --accent-crimson: #9e2231;
+  --accent-slate: #22467a;
+  --accent-ring-a: #6d3494;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: "Inter", "Noto Sans", "Noto Sans Malayalam", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.55;
+}
+
+.font-gazette {
+  font-family: "Newsreader", Georgia, "Noto Serif Malayalam", "Noto Serif Devanagari", serif;
+}
+
+.font-ledger {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.gazette-card {
+  background: var(--bg-surface-glass);
+  border: 1px solid var(--border-strong);
+  box-shadow: inset 0 1px 0 var(--border-hairline);
+  backdrop-filter: blur(16px);
+}
+
+.gazette-rule {
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.indic-copy {
+  line-height: 1.65;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+canvas:focus-visible {
+  outline: 2px solid var(--accent-emerald);
+  outline-offset: 2px;
+}

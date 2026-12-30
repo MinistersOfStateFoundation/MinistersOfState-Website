@@ -1,0 +1,17 @@
+{
+  "name": "Ministers of State — Republic of Samyukta",
+  "short_name": "MinisterOfState",
+  "version": "0.2.0",
+  "description": "Official website for Ministers of State — Pure-Rust Bevy 0.20.1 Parliamentary Governance Simulation for Steam, Apple App Store, Google Play Store, and Standalone.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0F0E",
+  "theme_color": "#0B0F0E",
+  "icons": [
+    {
+      "src": "/MinisterOfState.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

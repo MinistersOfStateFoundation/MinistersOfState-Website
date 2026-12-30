@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://innvt.org/schemas/ministersofstate/scenario-mod-v1.schema.json",
+  "title": "Ministers of State Scenario & Federation Mod Schema (Innvt.MosScenarioMod.v1)",
+  "description": "Declarative pure-JSON schema enabling community and educational parliamentary federation scenarios for Ministers of State (mos-data + mos-sim). Strictly fictionalized or constitutional-archetype models; zero executable scripts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "mod_id",
+    "version",
+    "federation_name",
+    "summary",
+    "jan_sabha_majority",
+    "rajya_parishad_majority",
+    "states",
+    "factions"
+  ],
+  "properties": {
+    "schema": {
+      "const": "Innvt.MosScenarioMod.v1"
+    },
+    "mod_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{2,63}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "federation_name": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 600
+    },
+    "jan_sabha_majority": {
+      "type": "integer",
+      "minimum": 2
+    },
+    "rajya_parishad_majority": {
+      "type": "integer",
+      "minimum": 2
+    },
+    "fc_weights": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": [
+        "income_distance",
+        "population",
+        "area",
+        "forest_ecology",
+        "demographic_perf",
+        "tax_effort"
+      ],
+      "properties": {
+        "income_distance": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "population": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "area": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "forest_ecology": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "demographic_perf": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "tax_effort": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+      }
+    },
+    "states": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "region_label",
+          "is_union_territory",
+          "jan_sabha_seats",
+          "rajya_parishad_seats",
+          "gsdp_per_capita_index",
+          "population_weight",
+          "area_weight",
+          "forest_ecology_weight",
+          "demographic_perf_weight",
+          "tax_effort_weight",
+          "initial_hdi",
+          "initial_debt_to_gsdp_pct",
+          "initial_social_cohesion",
+          "initial_youth_unemployment_pct",
+          "governing_faction_id",
+          "signature_tension"
+        ],
+        "properties": {
+          "id": { "type": "string", "minLength": 2, "maxLength": 16 },
+          "name": { "type": "string", "minLength": 2, "maxLength": 64 },
+          "region_label": { "type": "string", "minLength": 2, "maxLength": 80 },
+          "is_union_territory": { "type": "boolean" },
+          "jan_sabha_seats": { "type": "integer", "minimum": 1 },
+          "rajya_parishad_seats": { "type": "integer", "minimum": 1 },
+          "gsdp_per_capita_index": { "type": "number", "exclusiveMinimum": 0.0 },
+          "population_weight": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+          "area_weight": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+          "forest_ecology_weight": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+          "demographic_perf_weight": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+          "tax_effort_weight": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+          "initial_hdi": { "type": "number", "minimum": 0.3, "maximum": 0.99 },
+          "initial_debt_to_gsdp_pct": { "type": "number", "minimum": 0.0, "maximum": 150.0 },
+          "initial_social_cohesion": { "type": "number", "minimum": 0.0, "maximum": 100.0 },
+          "initial_youth_unemployment_pct": { "type": "number", "minimum": 0.0, "maximum": 60.0 },
+          "governing_faction_id": { "type": "string", "minLength": 2, "maxLength": 16 },
+          "signature_tension": { "type": "string", "minLength": 4, "maxLength": 240 }
+        }
+      }
+    },
+    "factions": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "short_name",
+          "full_name",
+          "ideology",
+          "jan_sabha_seats",
+          "rajya_parishad_seats",
+          "in_ruling_coalition",
+          "initial_loyalty",
+          "whip_discipline",
+          "core_strength",
+          "systemic_risk"
+        ],
+        "properties": {
+          "id": { "type": "string", "minLength": 2, "maxLength": 16 },
+          "short_name": { "type": "string", "minLength": 2, "maxLength": 16 },
+          "full_name": { "type": "string", "minLength": 3, "maxLength": 80 },
+          "ideology": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "fiscal_welfare",
+              "federal_autonomy",
+              "market_openness",
+              "institutional_checks"
+            ],
+            "properties": {
+              "fiscal_welfare": { "type": "number", "minimum": -1.0, "maximum": 1.0 },
+              "federal_autonomy": { "type": "number", "minimum": -1.0, "maximum": 1.0 },
+              "market_openness": { "type": "number", "minimum": -1.0, "maximum": 1.0 },
+              "institutional_checks": { "type": "number", "minimum": -1.0, "maximum": 1.0 }
+            }
+          },
+          "jan_sabha_seats": { "type": "integer", "minimum": 1 },
+          "rajya_parishad_seats": { "type": "integer", "minimum": 1 },
+          "in_ruling_coalition": { "type": "boolean" },
+          "initial_loyalty": { "type": "number", "minimum": 0.0, "maximum": 100.0 },
+          "whip_discipline": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+          "core_strength": { "type": "string", "minLength": 4, "maxLength": 240 },
+          "systemic_risk": { "type": "string", "minLength": 4, "maxLength": 240 }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "ministersofstate-website",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Official Next.js 16.5.3 website for Ministers of State (Republic of Samyukta) — Steam, Apple App Store, Google Play Store, and Standalone releases.",
+  "license": "Apache-2.0",
+  "homepage": "https://ministersofstate.com",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build --webpack",
+    "start": "next start",
+    "lint": "eslint .",
+    "type-check": "tsc --noEmit",
+    "verify": "npm run lint && npm run type-check && npm run build"
+  },
+  "dependencies": {
+    "lucide-react": "^0.577.0",
+    "next": "16.5.3",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.2.1",
+    "@types/node": "^25.5.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "eslint": "^9.39.4",
+    "eslint-config-next": "16.5.3",
+    "tailwindcss": "^4.2.1",
+    "typescript": "^5.9.3"
+  }
+}

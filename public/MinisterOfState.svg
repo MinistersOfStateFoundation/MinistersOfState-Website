@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="Ministers of State Constitutional Parliamentary Seal">
+  <defs>
+    <radialGradient id="obsidianGlow" cx="50%" cy="44%" r="58%">
+      <stop offset="0%" stop-color="#1A2D26" />
+      <stop offset="55%" stop-color="#111917" />
+      <stop offset="100%" stop-color="#0B0F0E" />
+    </radialGradient>
+    <linearGradient id="bronzeSeal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F2C887" />
+      <stop offset="50%" stop-color="#E0A458" />
+      <stop offset="100%" stop-color="#A66D2B" />
+    </linearGradient>
+    <linearGradient id="chamberEmerald" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3FE0A3" />
+      <stop offset="100%" stop-color="#0E6244" />
+    </linearGradient>
+  </defs>
+
+  <!-- macOS Rounded App Tile (Cabinet Obsidian) -->
+  <rect x="64" y="64" width="896" height="896" rx="204" ry="204" fill="url(#obsidianGlow)" stroke="url(#bronzeSeal)" stroke-width="18" />
+
+  <!-- Outer & Inner Constitutional Seal Rings -->
+  <circle cx="512" cy="512" r="364" fill="none" stroke="url(#bronzeSeal)" stroke-width="14" opacity="0.92" />
+  <circle cx="512" cy="512" r="332" fill="none" stroke="#2ECC8F" stroke-width="6" opacity="0.45" />
+
+  <!-- 8 Archetype State Federal Spokes around Seal Perimeter -->
+  <g stroke="url(#bronzeSeal)" stroke-width="10" stroke-linecap="round" opacity="0.72">
+    <line x1="512" y1="126" x2="512" y2="162" />
+    <line x1="785" y1="239" x2="759" y2="265" />
+    <line x1="898" y1="512" x2="862" y2="512" />
+    <line x1="785" y1="785" x2="759" y2="759" />
+    <line x1="512" y1="898" x2="512" y2="862" />
+    <line x1="239" y1="785" x2="265" y2="759" />
+    <line x1="126" y1="512" x2="162" y2="512" />
+    <line x1="239" y1="239" x2="265" y2="265" />
+  </g>
+
+  <!-- 540-Seat Jan Sabha Hemicycle Concentric Arcs (Velvet Jade-Emerald) -->
+  <path d="M 244 548 A 268 268 0 0 1 780 548" fill="none" stroke="url(#chamberEmerald)" stroke-width="34" stroke-linecap="round" />
+  <path d="M 304 548 A 208 208 0 0 1 720 548" fill="none" stroke="#2ECC8F" stroke-width="26" stroke-linecap="round" opacity="0.82" />
+  <path d="M 364 548 A 148 148 0 0 1 660 548" fill="none" stroke="#1E9B6C" stroke-width="20" stroke-linecap="round" opacity="0.68" />
+
+  <!-- Constitutional Parliament Plinth & 5 Symmetrical Faction Pillars -->
+  <rect x="256" y="592" width="512" height="24" rx="12" fill="url(#bronzeSeal)" />
+  <g fill="#F2EFE6" opacity="0.92">
+    <rect x="304" y="632" width="32" height="106" rx="8" />
+    <rect x="394" y="632" width="32" height="106" rx="8" />
+    <rect x="496" y="632" width="32" height="106" rx="8" />
+    <rect x="598" y="632" width="32" height="106" rx="8" />
+    <rect x="688" y="632" width="32" height="106" rx="8" />
+  </g>
+  <rect x="242" y="750" width="540" height="26" rx="13" fill="url(#bronzeSeal)" />
+
+  <!-- Central Sreyas Constitutional Compass Medallion -->
+  <circle cx="512" cy="512" r="68" fill="#0B0F0E" stroke="url(#bronzeSeal)" stroke-width="14" />
+  <polygon points="512,458 538,512 512,566 486,512" fill="#2ECC8F" />
+  <polygon points="512,482 526,512 512,542 498,512" fill="#F2EFE6" />
+</svg>
